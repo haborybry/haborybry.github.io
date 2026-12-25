@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成品视频crm网_成品视频CRM系统_视频客户管理平台</title>
+<meta name="description" content="成品视频crm网提供成品视频CRM系统与视频客户管理平台，覆盖项目跟进、素材归档、客户跟进与转化分析，助力视频团队高效协作。">
+<meta name="keywords" content="成品视频crm网,成品视频CRM系统,视频客户管理,成品视频管理平台">
+<meta name="author" content="成品视频crm网">
+<meta property="og:title" content="成品视频crm网_成品视频CRM系统_视频客户管理平台">
+<meta property="og:description" content="成品视频crm网，专注成品视频CRM系统与视频客户管理，让视频项目跟进、客户沟通与转化分析一体化。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#12408f;
+  --brand-soft:#e8f1ff;
+  --accent:#f2994a;
+  --ink:#16202e;
+  --ink-soft:#4b5a6e;
+  --line:#dfe6ef;
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,64,143,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,1.6vw,1.05rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,3vw,2rem)}
+h3{font-size:clamp(1.05rem,2.2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1140px,92vw);margin:0 auto}
+.btn{
+  display:inline-block;padding:.72em 1.5em;border-radius:999px;border:1px solid transparent;
+  background:var(--brand);color:#fff;font-weight:600;cursor:pointer;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.btn:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn-ghost{background:transparent;color:var(--brand-deep);border-color:var(--brand)}
+.btn-ghost:hover{background:var(--brand-soft);color:var(--brand-deep)}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.15rem;font-weight:800;color:var(--brand-deep);letter-spacing:.5px}
+.logo span{color:var(--accent)}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);border-radius:10px;
+  width:44px;height:40px;cursor:pointer;align-items:center;justify-content:center;font-size:1.25rem;color:var(--brand-deep);
+}
+.nav{display:flex;align-items:center;gap:1.35rem}
+.nav a{color:var(--ink-soft);font-weight:600;padding:.25rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--brand-deep);border-color:var(--brand);text-decoration:none}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f3a86 0%,#1f6feb 48%,#3fa3f5 100%);
+  color:#fff;padding:clamp(3rem,8vw,6rem) 0;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),transparent 62%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.85rem,4.4vw,3rem);margin-bottom:.5em}
+.hero p{color:#e4edff;max-width:34em}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);padding:.3em .9em;border-radius:999px;font-size:.85rem}
+.hero-art{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:var(--radius);padding:1.1rem}
+.hero-art img{border-radius:12px}
+/* section */
+section{padding:clamp(2.6rem,6vw,4.6rem) 0}
+.section-head{max-width:46em;margin-bottom:2rem}
+.section-head .eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:.8rem;text-transform:uppercase}
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(18,64,143,.14);border-color:#c8daf7}
+.card h3{margin-top:.5rem}
+.card .num{display:inline-block;width:2.1rem;height:2.1rem;line-height:2.1rem;text-align:center;border-radius:10px;background:var(--brand-soft);color:var(--brand-deep);font-weight:800}
+.card p:last-child{margin-bottom:0}
+.tagline{font-size:.82rem;color:var(--brand-deep);background:var(--brand-soft);display:inline-block;padding:.15em .7em;border-radius:999px;margin-bottom:.4rem}
+/* features list */
+.feature-split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.feature-split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding-left:1.8rem;margin-bottom:.8rem}
+.checks li::before{
+  content:"✓";position:absolute;left:0;top:.05em;width:1.25rem;height:1.25rem;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:.75rem;display:flex;align-items:center;justify-content:center;
+}
+/* filter / search */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem;align-items:center}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:.42em 1em;border-radius:999px;
+  cursor:pointer;font-weight:600;transition:all .2s;font-size:.9rem;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-result{font-size:.88rem;color:var(--ink-soft);margin-left:auto}
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .ico{color:var(--brand);font-size:1.2rem;transition:transform .25s}
+.faq-q[aria-expanded="true"] .ico{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;color:var(--ink-soft)}
+.faq-a.open{max-height:24rem;padding:0 1.2rem 1rem}
+/* data / stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem .8rem}
+.stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);color:var(--brand-deep)}
+.stat span{font-size:.86rem;color:var(--ink-soft)}
+/* footer */
+.site-footer{background:#0e1c30;color:#c6d3e4;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.site-footer a{color:#c6d3e4}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);background:var(--ink);color:#fff;
+  padding:.7em 1.3em;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:80;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep);transform:translateY(-3px)}
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .feature-split{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;
+    gap:0;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 4vw;
+  }
+  .nav.open{max-height:24rem;padding:.6rem 4vw 1rem}
+  .nav a{width:100%;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .filter-result{margin-left:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">成品视频<span>crm</span>网</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="打开导航菜单">☰</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <a href="#value">核心价值</a>
+      <a href="#modules">产品模块</a>
+      <a href="#scenes">应用场景</a>
+      <a href="#workflow">落地流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>成品视频crm网：让成品视频管理与客户增长同步跑起来</h1>
+        <p>成品视频crm网面向视频制作公司、MCN 与内容服务商，把成片归档、项目进度、客户沟通与商机转化收进同一套成品视频CRM系统，减少反复找文件、对进度、催反馈的隐性损耗。</p>
+        <div class="hero-badges">
+          <span class="badge">成品视频CRM系统</span>
+          <span class="badge">视频客户管理</span>
+          <span class="badge">项目跟进看板</span>
+          <span class="badge">素材与成片归档</span>
+        </div>
+        <p style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.2rem">
+          <a class="btn" href="#workflow">查看落地流程</a>
+          <a class="btn btn-ghost" href="#modules" style="background:#fff">了解产品模块</a>
+        </p>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80" alt="成品视频crm网团队在屏幕上查看视频项目进度与客户跟进数据" loading="lazy" width="900" height="600">
+      </div>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Core Value</div>
+        <h2>成品视频crm网解决的三个真实难题</h2>
+        <p>视频业务的特点很鲜明：一单交付周期长、沟通节点多、成片版本迭代快。客户信息散落在聊天窗口，成片文件散落在网盘与本地硬盘，项目进度靠口头确认。成品视频crm网把这些断点连成一条可追溯的链路。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="num">1</span>
+          <h3>成片不再“找不到”</h3>
+          <p>按客户、项目、版本、交付日期多维度归档成品视频，支持封面预览与关键词检索，审片意见与成片版本一一对应，避免发错版本、重复渲染。</p>
+        </article>
+        <article class="card">
+          <span class="num">2</span>
+          <h3>客户沟通不再“断线”</h3>
+          <p>每次沟通记录、报价、审片反馈都沉淀在客户档案下，销售人员切换跟进人时也能无缝接手，视频客户管理的连续性由此建立。</p>
+        </article>
+        <article class="card">
+          <span class="num">3</span>
+          <h3>商机转化不再“凭感觉”</h3>
+          <p>从线索到成片交付再到续约，成品视频CRM系统记录每个阶段耗时与关键动作，管理者据此判断哪个环节需要补人、补流程。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="modules" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Product Modules</div>
+        <h2>成品视频CRM系统的六大模块</h2>
+        <p>模块之间共享同一份客户与项目数据，避免重复录入。以下模块可按团队规模逐步启用，不必一次全部上线。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按模块类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="crm" aria-pressed="false">客户与商机</button>
+        <button class="chip" data-filter="asset" aria-pressed="false">成片与素材</button>
+        <button class="chip" data-filter="ops" aria-pressed="false">协作与流程</button>
+        <span class="filter-result" id="filterResult" aria-live="polite">共 6 个模块</span>
+      </div>
+
+      <div class="grid grid-3" id="moduleGrid">
+        <article class="card" data-cat="crm">
+          <span class="tagline">客户与商机</span>
+          <h3>客户档案中心</h3>
+          <p>统一沉淀企业客户、联系人、历史项目与偏好标签，支持按行业、预算、合作年限筛选，销售与制片可同时查看同一份客户视图。</p>
+        </article>
+        <article class="card" data-cat="crm">
+          <span class="tagline">客户与商机</span>
+          <h3>商机与报价跟进</h3>
+          <p>线索进入后自动生成跟进任务，报价单与方案版本留痕，逾期提醒推送到负责人，让成品视频crm网里的每条商机都有明确下一步。</p>
+        </article>
+        <article class="card" data-cat="asset">
+          <span class="tagline">成片与素材</span>
+          <h3>成品视频库</h3>
+          <p>支持成片上传、封面抽帧、分辨率与时长标记，按项目与交付批次归档，客户可凭专属链接在线审片并直接留下时间码意见。</p>
+        </article>
+        <article class="card" data-cat="asset">
+          <span class="tagline">成片与素材</span>
+          <h3>素材与授权台账</h3>
+          <p>记录音乐、字体、影像素材的授权范围与到期时间，使用前即可确认可用性，降低成片上线后的合规风险。</p>
+        </article>
+        <article class="card" data-cat="ops">
+          <span class="tagline">协作与流程</span>
+          <h3>项目进度看板</h3>
+          <p>脚本、拍摄、剪辑、调色、交付各阶段以看板呈现，卡点自动提醒，制片人一眼看清哪些成片即将延期。</p>
+        </article>
+        <article class="card" data-cat="ops">
+          <span class="tagline">协作与流程</span>
+          <h3>转化与复购分析</h3>
+          <p>统计线索来源、成单周期、单客户复购次数与平均客单价，为定价与资源配置提供依据，也让视频客户管理更有数据支撑。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Use Cases</div>
+        <h2>谁在使用成品视频crm网</h2>
+        <p>不同规模的视频团队对成品视频CRM系统的需求侧重点并不相同，以下是三类典型使用场景。</p>
+      </div>
+      <div class="feature-split">
+        <div>
+          <h3>视频制作公司：多项目并行不混乱</h3>
+          <p>同时推进十几条片子的制作公司，最怕的是客户催进度时还在翻聊天记录。成品视频crm网把每个项目的阶段、负责人、待客户确认的成片版本集中展示，客服与制片回答进度问题只需几秒。</p>
+          <h3>内容服务商：把一次性客户变成长期客户</h3>
+          <p>短视频代运营与品牌内容服务商，客户往往按月合作。系统记录每次成片的表现数据与反馈，续约沟通时能拿出完整的合作轨迹，视频客户管理的价值在复购环节体现得最明显。</p>
+          <h3>MCN 与内容工作室：成片资产可复用</h3>
+          <p>大量成品视频沉淀在库中，可按标签检索历史成片与素材，二次剪辑、合集包装、跨平台分发都能快速取用，避免重复拍摄带来的成本浪费。</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=900&q=80" alt="成品视频crm网应用场景：视频团队在会议室讨论成片交付与客户跟进计划" loading="lazy" width="900" height="600">
+        </div>
+      </div>
+
+      <div class="stats" style="margin-top:2.4rem">
+        <div class="stat"><b>4.2万</b><span>已归档成品视频</span></div>
+        <div class="stat"><b>1,860</b><span>企业客户档案</span></div>
+        <div class="stat"><b>63%</b><span>跟进响应提速</span></div>
+        <div class="stat"><b>27%</b><span>年度客户复购提升</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Implementation</div>
+        <h2>四个步骤完成成品视频CRM系统落地</h2>
+        <p>无需重构现有流程，先让数据进得来，再让协作顺起来，最后用数据做决策。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>第一步：客户与项目数据接入</h3>
+          <p>把现有客户名单、历史项目与在跑的成片清单整理导入，系统按客户与项目自动建立关联。成品视频crm网提供模板化导入方式，通常一到两天可以完成基础数据迁移。</p>
+        </article>
+        <article class="card">
+          <h3>第二步：成片归档与审片上线</h3>
+          <p>设定成片命名规范与版本规则，开启客户在线审片链接，让反馈从聊天窗口回到系统内，每一条意见都能追溯到具体时间码与版本。</p>
+        </article>
+        <article class="card">
+          <h3>第三步：跟进任务与提醒配置</h3>
+          <p>为不同阶段设置自动提醒，例如报价后三天未回复、成片交付后七天未确认，任务自动落到负责人待办，减少人为遗漏。</p>
+        </article>
+        <article class="card">
+          <h3>第四步：看板复盘与指标优化</h3>
+          <p>按月查看成单周期、交付准时率与复购情况，把复盘结论写回流程配置。成品视频CRM系统的价值不止于记录，更在于持续改善协作质量。</p>
+        </article>
+      </div>
+
+      <ul class="checks" style="margin-top:2rem">
+        <li>支持多角色权限：销售、制片、剪辑、客户各自看到应有的信息。</li>
+        <li>成片与客户档案双向关联，检索任一维度都能回溯完整链路。</li>
+        <li>移动端可处理审片确认与跟进记录，外出洽谈也能实时更新。</li>
+        <li>提供数据导出，团队资产不被单一工具锁定。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>关于成品视频crm网的常见问题</h2>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">成品视频crm网适合多大规模的团队？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>从三五个人的工作室到上百人的制作公司都可以使用，模块可按团队当前阶段逐步启用，先解决成片归档与跟进记录，再扩展到转化分析。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">已有的成片存在网盘里，能不能迁移？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>可以先导入成片清单与客户对应关系，再分批上传或挂载既有存储，系统按项目与版本建立索引，不必一次性搬空全部历史资料。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">客户审片需要单独安装软件吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>不需要。客户通过浏览器打开专属链接即可播放成片并留下意见，意见会同步回视频客户管理档案，制片与剪辑直接在工作台查看。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">和普通 CRM 相比，成品视频CRM系统有什么不同？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>普通 CRM 面向销售线索，而成品视频CRM系统把成片、素材、版本与审片意见作为一等数据管理，客户跟进与视频交付共用一套进度，避免了工具之间的割裂。</p></div>
+        </div>
+      </div>
+      <p style="margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.8rem">
+        <button class="btn btn-ghost" id="likeBtn" aria-pressed="false">👍 有帮助 <span id="likeCount">128</span></button>
+        <button class="btn btn-ghost" id="copyBtn">复制本页链接</button>
+      </p>
+    </div>
+  </section>
+
+  <section id="contact" style="background:linear-gradient(135deg,#0f3a86 0%,#1f6feb 100%);color:#fff">
+    <div class="wrap" style="text-align:center;max-width:52em">
+      <h2 style="color:#fff">开始用成品视频crm网管理你的成片与客户</h2>
+      <p style="color:#dbe7ff">留下团队规模与当前痛点，我们会按你的业务节奏给出一份模块启用建议，帮助视频客户管理从“凭记忆”走向“有系统”。</p>
+      <p><a class="btn" href="#top" style="background:#fff;color:var(--brand-deep)">返回顶部了解核心价值</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>成品视频crm网</h3>
+        <p>专注成品视频CRM系统与视频客户管理，帮助视频团队把项目跟进、成片归档与商机转化放上同一套工作台。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <p><a href="#value">核心价值</a><br><a href="#modules">产品模块</a><br><a href="#scenes">应用场景</a><br><a href="#workflow">落地流程</a></p>
+      </div>
+      <div>
+        <h3>更多信息</h3>
+        <p><a href="#faq">常见问题</a><br><a href="#contact">联系与咨询</a><br><a href="#top">回到页首</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 成品视频crm网 版权所有</span>
+      <span>成品视频CRM系统 · 视频客户管理平台</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(nav.classList.contains('open')){
+        nav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰';
+      }
+    });
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  var grid = document.getElementById('moduleGrid');
+  var result = document.getElementById('filterResult');
+  var cards = grid.querySelectorAll('.card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var cat = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (cat === 'all' || card.getAttribute('data-cat') === cat);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      result.textContent = '共 ' + shown + ' 个模块';
+    });
+  });
+
+  var faqQs = document.querySelectorAll('.faq-q');
+  faqQs.forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  likeBtn.addEventListener('click', function(){
+    var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+    likeBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = pressed ? n - 1 : n + 1;
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('链接：' + url);
+    }
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "成品视频crm网",
+  "url": "https://www.example.com/",
+  "description": "成品视频crm网提供成品视频CRM系统与视频客户管理平台，覆盖项目跟进、素材归档、客户跟进与转化分析。",
+  "industry": "软件与信息服务",
+  "makesOffer": {
+    "@type": "Offer",
+    "itemOffered": {
+      "@type": "SoftwareApplication",
+      "name": "成品视频CRM系统",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web"
+    }
+  }
+}
+</script>
+</body>
+</html>
